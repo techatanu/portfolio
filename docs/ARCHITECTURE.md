@@ -1,5 +1,9 @@
 # Architecture v2 — recruiter-first, still cinematic
 
+> **Dec 2026:** the home page was rebuilt in the scrapbook style. For the look, home sections, components and
+> motion read `docs/DESIGN.md`. The research, `/quick/` and `/projects/<slug>/` parts below still apply; the
+> `(journey)` route group is now `(home)`, and the WebGL, GSAP and Lenis parts are gone.
+
 `PORTFOLIO_SPEC.md` stays the source of truth for rules, tokens and the 3D world. This file adds
 the structure that makes the site fast to evaluate for recruiters. Decisions in `CLAUDE.md`
 ("Design decisions that override the spec") still win.

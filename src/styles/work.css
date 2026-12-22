@@ -1,0 +1,290 @@
+/* Work: the featured project, its receipt, and the gallery layouts. */
+.work {
+  padding-top: 80px;
+}
+.feature {
+  --p: 0.5; /* scroll progress of this block, 0 to 1 */
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 40px 56px;
+  margin: 44px 16px 0 0;
+  padding: 48px;
+  border: 4px solid var(--black);
+  background: var(--a3);
+  box-shadow: 16px 16px 0 var(--a1);
+  color: #fff;
+}
+.feature-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.feature-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.feature-icon {
+  width: 84px;
+  flex: none;
+  rotate: calc(-14deg + var(--p) * 28deg);
+}
+.feature h3 {
+  font: 400 clamp(2.1rem, 4.2vw, 3.4rem) / 1.06 var(--huge);
+  text-transform: uppercase;
+}
+.feature-lead {
+  font: 400 clamp(1.3rem, 2vw, 1.6rem) / 1.32 var(--serif);
+}
+.feature-role {
+  padding: 10px 14px;
+  border: 3px dashed var(--a1);
+}
+.feature-stack {
+  color: var(--a1);
+  font-weight: 700;
+}
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+}
+.feature .blk {
+  box-shadow: 6px 6px 0 var(--black);
+}
+.blk-2 {
+  --btn: var(--a4);
+  rotate: 2deg;
+}
+.blk-3 {
+  --btn: var(--white);
+}
+
+.burst {
+  position: absolute;
+  top: -58px;
+  right: -26px;
+  z-index: 2;
+  display: grid;
+  width: 138px;
+  height: 138px;
+  place-items: center;
+  color: var(--black);
+  text-align: center;
+}
+.burst svg {
+  position: absolute;
+  inset: 0;
+  fill: var(--a2);
+  stroke: var(--black);
+  stroke-width: 2.5;
+  rotate: calc(var(--p) * 200deg);
+}
+.burst > span {
+  position: relative;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  rotate: 8deg;
+}
+.burst b {
+  display: block;
+  font: 400 2.1rem/1 var(--huge);
+}
+
+.receipt-wrap {
+  align-self: center;
+  rotate: calc(5deg - var(--p) * 7deg);
+}
+.receipt {
+  max-width: 400px;
+  margin-inline: auto;
+  padding: 26px 24px 40px;
+  background: var(--cream);
+  color: var(--black);
+  font-size: 0.92rem;
+  /* zig-zag bottom edge */
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
+    linear-gradient(225deg, #000 50%, #0000 51%) bottom left / 22px 11px repeat-x,
+    linear-gradient(135deg, #000 50%, #0000 51%) bottom left / 22px 11px repeat-x;
+}
+:root[data-theme="light"] .receipt {
+  background: var(--white);
+}
+.receipt-title {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.receipt-sub,
+.receipt-thanks {
+  text-align: center;
+}
+.receipt dl {
+  margin: 14px 0;
+  padding: 10px 0;
+  border-block: 3px dashed var(--black);
+}
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+.receipt-line dd {
+  text-align: right;
+  font-weight: 700;
+}
+.receipt-total {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 3px dashed var(--black);
+  font: 400 1.35rem/1.2 var(--huge);
+}
+.receipt-total dd {
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.no-anim) .receipt [data-step] {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.35s steps(12);
+  }
+  .js:not(.no-anim) .receipt [data-step].on {
+    clip-path: inset(0);
+  }
+}
+
+/* ── Gallery: plain grid by default; ScrapbookMotion switches to "pin" or "deck". */
+.gallery {
+  position: relative;
+  padding: 90px 0 70px;
+}
+.gallery-stage {
+  position: relative;
+}
+.gallery-title {
+  font: 400 clamp(1.5rem, 4vw, 2.5rem) / 1.2 var(--marker);
+}
+.ghost {
+  display: none;
+}
+.track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 44px 36px;
+  width: min(1200px, 100% - 2 * var(--gut));
+  margin: 36px auto 0;
+}
+
+.gallery[data-mode="pin"] {
+  padding: 0;
+  margin-top: 40px;
+}
+.gallery[data-mode="pin"] .gallery-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  padding: 100px 0 16px;
+  overflow: clip;
+}
+.gallery[data-mode="pin"] .track {
+  display: flex;
+  width: max-content;
+  flex: 1;
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+  margin: 0;
+  /* First card starts at the content edge; the last one ends centred-ish, clear of the edge. */
+  padding: 0 max(var(--gut), (100vw - 1200px) / 2);
+  will-change: transform;
+}
+.gallery[data-mode="pin"] .slot {
+  width: clamp(390px, 30vw, 460px);
+  flex: none;
+}
+.gallery[data-mode="pin"] .ghost {
+  position: absolute;
+  bottom: -2vh;
+  left: 0;
+  display: block;
+  color: transparent;
+  font: 400 42vh/1.1 var(--huge);
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--a3) 75%, transparent);
+  will-change: transform;
+}
+@media (min-width: 761px) and (min-height: 820px) {
+  .gallery[data-mode="pin"] .card-in {
+    gap: 12px;
+    padding: 26px 28px 24px;
+    font-size: 1rem;
+  }
+  .gallery[data-mode="pin"] .card-art {
+    height: 20vh;
+  }
+  .gallery[data-mode="pin"] .card-stack {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 760px) {
+  .gallery-title {
+    font-size: clamp(1.2rem, 6vw, 1.5rem);
+  }
+  .work {
+    padding-top: 48px;
+  }
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 56px 10px 0 0;
+    padding: 32px 18px 36px;
+    box-shadow: 10px 10px 0 var(--a1);
+  }
+  .feature-head {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .feature-icon {
+    width: 54px;
+  }
+  .burst {
+    top: -66px;
+    right: -8px;
+    width: 108px;
+    height: 108px;
+  }
+  .burst b {
+    font-size: 1.6rem;
+  }
+  .burst > span {
+    font-size: 0.65rem;
+  }
+  .receipt {
+    padding-inline: 16px;
+    font-size: 0.82rem;
+  }
+  .gallery {
+    padding: 64px 0 40px;
+  }
+  .gallery[data-mode="deck"] .track {
+    display: block;
+  }
+  .gallery[data-mode="deck"] .slot {
+    position: sticky;
+    top: var(--stick, 16px);
+    margin-bottom: 28px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

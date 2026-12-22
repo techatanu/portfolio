@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { hero, origin, profile, projects, quickView, skills, timeline } from "@content/data";
-import { copy, todoAttr } from "@/lib/content";
+import { hero, manifesto, origin, profile, projects, quickView, skills, timeline } from "@content/data";
+import { copy } from "@/lib/content";
 import { QuickActions } from "./QuickActions";
 import { QuickProjectCard } from "./QuickProjectCard";
 
-const h2 = "eyebrow border-b border-line pb-2";
+const h2 = "page-h2";
 
 /** The 60-second recruiter page: identity, key projects, skills, milestones, contact. */
 export function QuickView() {
@@ -16,10 +16,7 @@ export function QuickView() {
     <div className="shell space-y-14 md:space-y-16">
       <section aria-labelledby="quick-title" className="space-y-5">
         <p className="kicker">{hero.credential}</p>
-        <h1
-          id="quick-title"
-          className="font-display text-5xl leading-[0.95] font-semibold tracking-[-0.04em] md:text-7xl"
-        >
+        <h1 id="quick-title" className="font-display text-5xl leading-[0.95]  md:text-7xl">
           {profile.name}
         </h1>
         <p className="text-lg font-medium text-fg md:text-2xl">{profile.role}</p>
@@ -49,7 +46,7 @@ export function QuickView() {
           ))}
         </ul>
         <Link
-          href="/#artifacts"
+          href="/#work"
           className="link-underline quick-no-print inline-flex items-center gap-2 font-mono text-xs tracking-[0.1em] uppercase"
         >
           {quickView.allProjects} ({projects.length})
@@ -90,28 +87,30 @@ export function QuickView() {
             const org = copy(t.org);
             return (
               <li key={t.title} className={`quick-entry grid gap-1 ${date ? "sm:grid-cols-[10rem_1fr] sm:gap-6" : ""}`}>
-                {date ? (
-                  <p className="eyebrow pt-1" {...todoAttr(t.date)}>
-                    {date}
-                  </p>
-                ) : null}
+                {date ? <p className="eyebrow pt-1">{date}</p> : null}
                 <div>
                   <h3 className="font-medium text-fg">{t.title}</h3>
-                  {org ? (
-                    <p className="text-sm text-fg-muted" {...todoAttr(t.org)}>
-                      {org}
-                    </p>
-                  ) : null}
-                  {detail ? (
-                    <p className="mt-1 text-sm text-fg-body" {...todoAttr(t.detail)}>
-                      {detail}
-                    </p>
-                  ) : null}
+                  {org ? <p className="text-sm text-fg-muted">{org}</p> : null}
+                  {detail ? <p className="mt-1 text-sm text-fg-body">{detail}</p> : null}
                 </div>
               </li>
             );
           })}
         </ol>
+      </section>
+
+      <section aria-labelledby="quick-looking" className="space-y-5">
+        <h2 id="quick-looking" className={h2}>
+          {quickView.sections.lookingFor}
+        </h2>
+        <dl className="space-y-4">
+          {manifesto.map((m) => (
+            <div key={m.label} className="quick-entry grid gap-1 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <dt className="font-bold text-fg">{m.label}</dt>
+              <dd className="text-fg-body">{m.text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section aria-labelledby="quick-contact" className="space-y-5">

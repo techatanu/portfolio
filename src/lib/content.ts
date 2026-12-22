@@ -1,19 +1,11 @@
-/**
- * Copy helpers. Unresolved `TODO(atanu)` strings show up (outlined) in dev so
- * they're easy to spot, and are dropped from production builds.
- */
-const SHOW_TODOS = process.env.NODE_ENV !== "production";
+/** Copy helpers. Unresolved `TODO(atanu)` notes are never rendered, in dev or production. */
+const TODO = "TODO(atanu)";
 
-export const isTodo = (s: string | undefined) => !!s && s.includes("TODO(atanu)");
-
-/** The string, or null when it's an unresolved TODO in a production build. */
+/** The string without its TODO note (sourced text before the note is kept), or null when nothing is left. */
 export function copy(s: string | undefined): string | null {
   if (!s) return null;
-  if (isTodo(s) && !SHOW_TODOS) return null;
-  return s;
+  const at = s.indexOf(TODO);
+  return (at < 0 ? s : s.slice(0, at)).trim() || null;
 }
 
-/** Spread onto the element that renders `s` so dev builds outline TODOs. */
-export const todoAttr = (s: string | undefined) => (isTodo(s) ? { "data-todo": "" } : {});
-
-export const copyList = (items: string[]) => items.filter((s) => copy(s) !== null);
+export const copyList = (items: string[]) => items.flatMap((s) => copy(s) ?? []);

@@ -1,4 +1,6 @@
 # PORTFOLIO_SPEC.md — "Signal to Singularity"
+
+> **Dec 2026:** the visual, motion and stack sections of this spec are superseded by `docs/DESIGN.md`. Its content, git and hosting rules still apply.
 ### Animated, story-driven personal portfolio for Atanu (techatanu)
 
 > **For Claude Code:** this file is the single source of truth. Read it fully before doing anything.

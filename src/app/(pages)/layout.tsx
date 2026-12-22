@@ -1,14 +1,12 @@
 import type { ReactNode } from "react";
-import { Backdrop } from "@/components/ui/Backdrop";
-import { SiteHeader } from "@/components/ui/SiteHeader";
+import { Nav } from "@/components/scrapbook/Nav";
 
-/** Plain pages (quick view, case studies): paper backdrop, no smooth scroll. */
+/** Plain pages (quick view, case studies): the home page's look, but calm. No scroll or pointer effects. */
 export default function PagesLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <Backdrop />
-      <SiteHeader />
-      <main id="main" className="pt-12 pb-24 md:pt-16">
+      <Nav />
+      <main id="main" className="pt-10 pb-24 min-[761px]:pt-32 print:pt-0">
         {children}
       </main>
     </>

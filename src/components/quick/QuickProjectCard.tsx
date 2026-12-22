@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { labels, type Project } from "@content/data";
-import { copy, todoAttr } from "@/lib/content";
+import { copy } from "@/lib/content";
 
 /** Compact project card for the quick view. */
 export function QuickProjectCard({ project: p }: { project: Project }) {
@@ -11,13 +11,13 @@ export function QuickProjectCard({ project: p }: { project: Project }) {
   return (
     <li className="quick-card exhibit flex flex-col gap-3 p-5">
       <p className="eyebrow">{p.tags}</p>
-      <h3 className="font-display text-xl font-semibold tracking-[-0.02em]">{p.title}</h3>
+      <h3 className="font-display text-xl">{p.title}</h3>
       <p className="text-sm leading-relaxed text-fg-body">{p.oneLiner}</p>
       {headline ? (
         <p className="border-l-2 border-accent-amber pl-3 font-mono text-xs leading-relaxed text-fg">{headline}</p>
       ) : null}
       {role ? (
-        <p className="text-sm text-fg-muted" {...todoAttr(p.role)}>
+        <p className="text-sm text-fg-muted">
           <span className="eyebrow mr-2">{labels.role}</span>
           {role}
         </p>
@@ -40,9 +40,7 @@ export function QuickProjectCard({ project: p }: { project: Project }) {
             <ArrowUpRight aria-hidden="true" className="size-3" strokeWidth={1.5} />
           </a>
         ) : demoNote ? (
-          <span className="text-fg-muted normal-case" {...todoAttr(p.demoNote)}>
-            {demoNote}
-          </span>
+          <span className="text-fg-muted normal-case">{demoNote}</span>
         ) : null}
         <Link
           href={`/projects/${p.slug}/`}

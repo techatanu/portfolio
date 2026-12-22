@@ -1,363 +1,113 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/nav.css";
 
-/* ── Design tokens.
-   Light "paper" look (Atanu, Nov 2026): warm cream paper, near-black ink, one yellow accent,
-   ink outlines and hard offset shadows. Token names are kept from earlier designs so every
-   page restyles from here: `--accent-teal` is now the ink accent, `--accent-amber` the yellow. */
-:root {
-  --bg: #f4f0e6; /* paper */
-  --bg-alt: #e9e5da; /* every other section band */
-  --bg-elev: #fffdf6; /* cards */
-  --fg: #161616; /* ink */
-  --fg-muted: #6c695f;
-  --fg-body: #3a3934; /* long-form copy */
-  --line: rgba(22, 22, 22, 0.14);
-  --line-strong: #161616;
-  --glow: #161616; /* emphasis text */
-  --accent-teal: #161616; /* ink accent (legacy name) */
-  --accent-amber: #ffd23f; /* yellow */
-  --shadow: 4px 4px 0 #161616;
-  --shadow-sm: 2px 2px 0 #161616;
-}
-
+/* Tailwind utilities and the classes below are used by the calm pages (/quick/, /projects/<slug>/).
+   The home page has its own stylesheets in src/styles/. */
 @theme inline {
   --color-bg: var(--bg);
-  --color-bg-alt: var(--bg-alt);
-  --color-bg-elev: var(--bg-elev);
+  --color-bg-elev: var(--panel);
   --color-fg: var(--fg);
-  --color-fg-muted: var(--fg-muted);
-  --color-fg-body: var(--fg-body);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-glow: var(--glow);
-  --color-accent-teal: var(--accent-teal);
-  --color-accent-amber: var(--accent-amber);
-  --color-yellow: var(--accent-amber);
+  --color-fg-muted: var(--muted);
+  --color-fg-body: var(--fg);
+  --color-line: var(--fg);
+  --color-glow: var(--link);
+  --color-accent-teal: var(--link);
+  --color-accent-amber: var(--a2);
 
-  --font-display: var(--font-grotesk), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-grotesk), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
-
-  --text-hero: clamp(3.75rem, 13vw, 10.5rem);
-  --text-display: clamp(2rem, 4vw, 2.75rem);
-
-  --radius-arch: 10px;
-  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-power3-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --font-display: var(--huge);
+  --font-sans: var(--mono);
+  --font-mono: var(--mono);
+  --radius-arch: 0px;
 }
 
-/* ── Base */
-html {
-  color-scheme: light;
-  background: var(--bg);
+/* Names used by the generated SVG covers (ProjectCover.tsx). */
+:root {
+  --bg-elev: var(--panel);
+  --line: color-mix(in srgb, var(--fg) 25%, transparent);
+  --glow: var(--fg);
+  --accent-teal: var(--link);
+  --accent-amber: var(--a2);
 }
 
-body {
-  color: var(--fg);
-  font-family: var(--font-sans);
-  overflow-x: clip;
-}
-
-::selection {
-  background: var(--accent-amber);
-  color: var(--fg);
-}
-
-:focus-visible {
-  outline: 2px solid var(--fg);
-  outline-offset: 3px;
-}
-
-/* ── Components */
 @layer components {
-  /* One layout grid for the header and every section, so all left edges line up. */
   .shell {
-    @apply relative mx-auto w-full max-w-[1120px] px-5 md:px-10;
+    @apply relative mx-auto w-full max-w-[1100px] px-5;
   }
-
-  /* Section label: small spaced caps followed by a hairline. */
+  .font-display {
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.08;
+  }
+  .page-h2 {
+    @apply w-fit border-[3px] border-black px-4 py-1.5 text-2xl;
+    background: var(--a4);
+    color: var(--black);
+    font-family: var(--huge);
+    text-transform: uppercase;
+    rotate: -1deg;
+  }
+  .page-h3 {
+    font: 400 1.6rem/1.2 var(--huge);
+    text-transform: uppercase;
+  }
   .kicker {
-    @apply flex items-center gap-3 text-[0.6875rem] font-medium tracking-[0.16em] text-fg-muted uppercase;
+    font: 400 1rem/1.4 var(--marker);
   }
-
-  /* Colour families (data.ts "Accent"): in this look they only tint the small dots. */
-  .accent-teal,
-  .accent-glow,
-  .accent-amber,
-  .accent-muted {
-    --accent: var(--fg);
-  }
-  .accent-dot {
-    @apply inline-block size-2 shrink-0 rounded-[2px] border border-fg bg-yellow;
-  }
-
   .eyebrow {
-    @apply text-[0.6875rem] font-medium tracking-[0.14em] text-fg-muted uppercase;
+    @apply text-xs font-bold tracking-[0.04em] text-fg-muted uppercase;
   }
-
-  /* Tag: outlined, quiet. */
   .chip {
-    @apply rounded-[6px] border border-line bg-bg-elev px-2.5 py-1 text-xs text-fg-body;
+    @apply border-2 border-fg bg-bg-elev px-2.5 py-0.5 text-sm;
   }
-
-  /* Yellow marker label (a project's key result, a status). */
   .badge {
-    @apply inline-flex items-center gap-2 rounded-[6px] border border-fg bg-yellow px-2.5 py-1 text-xs font-medium text-fg;
+    @apply flex w-fit items-center gap-2 border-[3px] border-black px-3 py-1 text-sm font-bold;
+    background: var(--a4);
+    color: var(--black);
+    rotate: -0.8deg;
   }
   .badge-dot {
-    @apply relative size-1.5 rounded-full bg-fg;
+    @apply size-2.5 rounded-full border-2 border-black;
+    background: var(--a3);
   }
-
-  /* Buttons: pills with an ink outline and a hard shadow that presses in on click. */
   .btn-primary,
   .btn-ghost,
   .btn-accent {
-    @apply inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-fg px-5 text-sm font-medium text-fg;
-    box-shadow: var(--shadow-sm);
+    @apply inline-flex min-h-11 cursor-pointer items-center gap-2 border-[3px] border-black px-4 text-sm font-bold;
+    background: var(--cream);
+    color: var(--black);
+    box-shadow: 4px 4px 0 var(--drop);
     transition:
-      transform 0.18s var(--ease-expo-out),
-      box-shadow 0.18s var(--ease-expo-out),
-      background-color 0.2s;
+      transform 0.2s var(--spring),
+      box-shadow 0.2s var(--spring);
   }
   .btn-primary {
-    @apply bg-yellow;
-  }
-  .btn-ghost {
-    @apply bg-bg-elev;
+    background: var(--a1);
   }
   .btn-accent {
-    @apply bg-fg text-bg;
+    background: var(--card-pink);
   }
-  @media (hover: hover) {
-    .btn-primary:hover,
-    .btn-ghost:hover,
-    .btn-accent:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--fg);
-    }
+  :root[data-theme="light"] .btn-ghost {
+    background: var(--white);
   }
-  .btn-primary:active,
-  .btn-ghost:active,
-  .btn-accent:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 var(--fg);
+  :is(.btn-primary, .btn-ghost, .btn-accent):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--drop);
   }
-
-  /* Arrows lean the way they point while you hover. */
-  :is(.btn-primary, .btn-ghost, .btn-accent, .link-underline) svg {
-    transition: transform 0.3s var(--ease-expo-out);
+  :is(.btn-primary, .btn-ghost, .btn-accent):active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--drop);
   }
-  :is(.btn-primary, .btn-ghost, .btn-accent, .link-underline):hover svg {
-    transform: translate(2px, -2px);
-  }
-  :is(.btn-primary, .btn-ghost, .btn-accent, .link-underline):hover svg.lucide-arrow-right {
-    transform: translateX(3px);
-  }
-  :is(.btn-primary, .btn-ghost, .btn-accent, .link-underline):hover svg.lucide-arrow-down {
-    transform: translateY(2px);
-  }
-
   .link-underline {
-    background: linear-gradient(var(--accent-amber), var(--accent-amber)) no-repeat 0 100% / 0 0.35em;
-    transition: background-size 0.35s var(--ease-expo-out);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
   .link-underline:hover {
-    background-size: 100% 0.35em;
+    text-decoration-thickness: 4px;
   }
-
-  /* Card: paper, ink outline, hard shadow. Linked cards lift on hover. */
   .exhibit {
-    @apply rounded-arch border-[1.5px] border-fg bg-bg-elev;
-    box-shadow: var(--shadow);
-    transition:
-      transform 0.25s var(--ease-expo-out),
-      box-shadow 0.25s var(--ease-expo-out);
-  }
-  @media (hover: hover) {
-    .exhibit:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--fg);
-    }
-  }
-
-  .contact-panel {
-    @apply rounded-arch border-[1.5px] border-dashed border-fg/40;
-  }
-
-  .timeline-node {
-    @apply absolute top-1 -left-[5px] size-[9px] rounded-[2px] border border-fg bg-yellow;
-  }
-
-  .skip-link {
-    @apply fixed top-3 left-3 z-[100] -translate-y-20 rounded-full border border-fg bg-yellow px-4 py-2 text-xs font-medium text-fg focus:translate-y-0;
-  }
-
-  /* Clips a line of display type so it can rise into view. */
-  .line-mask {
-    display: block;
-    overflow: hidden;
-    padding-block: 0.08em;
-    margin-block: -0.08em;
-  }
-}
-
-/* ── Section bands. Every other section sits on a slightly darker paper; a double rule
-   under the header frames the page like a printed sheet. */
-.band-alt {
-  background: var(--bg-alt);
-}
-.site-rule {
-  border-bottom: 1.5px solid var(--fg);
-  box-shadow:
-    0 3px 0 -1.5px var(--bg),
-    0 4.5px 0 -1.5px var(--fg);
-}
-
-/* Hero paper: a faint grid that fades out toward the edges. */
-.grid-paper {
-  background-image:
-    linear-gradient(to right, rgba(22, 22, 22, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 22, 22, 0.07) 1px, transparent 1px);
-  background-size: 88px 88px;
-  mask-image: radial-gradient(ellipse 90% 80% at 40% 35%, #000 45%, transparent 100%);
-}
-
-/* ── Skills (Skills.tsx): rows of tags; the active one turns yellow and the rest step back. */
-.skill-inspector {
-  background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
-  backdrop-filter: blur(8px);
-  transition: box-shadow 0.25s var(--ease-expo-out);
-}
-.skill-inspector[data-active] {
-  box-shadow: var(--shadow);
-}
-.skill-chip {
-  display: inline-flex;
-  min-height: 2.25rem;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg-elev);
-  padding: 0.3rem 0.7rem;
-  font-size: 0.875rem;
-  color: var(--fg);
-  cursor: pointer;
-  transition:
-    transform 0.2s var(--ease-expo-out),
-    box-shadow 0.2s var(--ease-expo-out),
-    opacity 0.25s,
-    border-color 0.2s,
-    background-color 0.2s;
-}
-@media (hover: hover) {
-  .skill-chip:hover {
-    border-color: var(--fg);
-  }
-}
-.skill-count {
-  display: inline-grid;
-  min-width: 1.2rem;
-  height: 1.2rem;
-  place-items: center;
-  border-radius: 9999px;
-  background: var(--bg-alt);
-  padding-inline: 0.3rem;
-  font-size: 0.625rem;
-  font-weight: 600;
-  color: var(--fg);
-}
-.skill-grid[data-active] .skill-chip:not([data-on]) {
-  opacity: 0.38;
-}
-.skill-chip[data-on],
-.skill-chip[aria-pressed="true"] {
-  transform: translate(-2px, -2px);
-  border-color: var(--fg);
-  background: var(--accent-amber);
-  box-shadow: var(--shadow-sm);
-}
-.skill-chip[data-on] .skill-count,
-.skill-chip[aria-pressed="true"] .skill-count {
-  background: var(--fg);
-  color: var(--accent-amber);
-}
-
-/* ── Experience tabs (Timeline.tsx). */
-.exp-tab {
-  transition: background-color 0.2s;
-}
-.exp-tab[aria-selected="true"] {
-  background: var(--bg-alt);
-}
-.exp-tab[aria-selected="true"] .exp-dot {
-  background: var(--accent-amber);
-  border-color: var(--fg);
-}
-@media (hover: hover) {
-  .exp-tab:hover {
-    background: color-mix(in srgb, var(--bg-alt) 60%, transparent);
-  }
-}
-
-/* ── Photo snap dissolve (PortraitDust.tsx): the canvas is larger than the frame so pieces can fly out. */
-.portrait-dust {
-  position: absolute;
-  pointer-events: none;
-  z-index: 3;
-  filter: grayscale(1); /* the photo is shown in black and white (Atanu, Nov 2026) */
-}
-
-/* Dev-only: unresolved TODO(atanu) copy (stripped from production builds). */
-[data-todo] {
-  outline: 1px dashed #c2410c;
-  outline-offset: 4px;
-}
-
-/* ── Static backdrop for the plain pages (quick view, case studies). */
-.backdrop {
-  background: var(--bg);
-}
-.backdrop-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(22, 22, 22, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 22, 22, 0.05) 1px, transparent 1px);
-  background-size: 88px 88px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 85%);
-}
-.backdrop-vignette {
-  display: none;
-}
-
-/* ── Motion */
-@keyframes line-rise {
-  from {
-    transform: translateY(105%);
-  }
-}
-@keyframes settle-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-.hero-line {
-  animation: line-rise 1s var(--ease-expo-out) var(--d, 0.05s) both;
-}
-.hero-in {
-  animation: settle-in 0.8s var(--ease-expo-out) var(--d, 0.3s) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-delay: 0s !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    @apply border-[3px] border-fg bg-bg-elev;
+    box-shadow: 7px 7px 0 var(--drop);
   }
 }

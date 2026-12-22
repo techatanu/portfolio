@@ -89,36 +89,22 @@ export const site = {
   sound: { enabled: true, defaultOn: false, label: { on: "SOUND ON", off: "SOUND OFF" } },
 } as const;
 
-// ─────────────────────────────────────────────────────────────── chapters (HUD labels + headings)
-export const chapters = [
-  // `title` is the small section label recruiters scan for; `heading` is the line under it.  [DRAFT]
-  { id: "hero", hud: "00", title: "Intro", heading: "Intro" },
-  { id: "origin", hud: "01", title: "About", heading: "A bit about me" },
-  { id: "skills", hud: "02", title: "Skills & Tools", heading: "Tools I work with" },
-  { id: "artifacts", hud: "03", title: "Selected Projects", heading: "Projects I've built" },
-  { id: "timeline", hud: "04", title: "Experience & Milestones", heading: "My journey so far" },
-  { id: "singularity", hud: "05", title: "What I'm Looking For", heading: "What I'm looking for" },
-  { id: "contact", hud: "06", title: "Contact", heading: "Let's work together." },
-] as const;
-
 // ─────────────────────────────────────────────────────────────── nav + shared UI labels  [DRAFT]
 export const nav = {
   skipLink: "Skip to content",
-  // `mobile: false` links are hidden on phones so the bar fits on one line.
+  logo: `<${profile.shortName}/>`,
+  /** `id` is the section on the home page. */
   links: [
-    { label: "About", href: "#origin", mobile: false },
-    { label: "Skills", href: "#skills", mobile: false },
-    { label: "Projects", href: "#artifacts", mobile: true },
-    { label: "Experience", href: "#timeline", mobile: false },
-    { label: "Contact", href: "#contact", mobile: false }, // phones reach contact via the hero CTAs
+    { num: "01", label: "about", id: "about" },
+    { num: "02", label: "work", id: "work" },
+    { num: "03", label: "hi!", id: "contact" },
   ],
-  resume: { label: "Résumé", href: profile.resumeUrl },
+  resume: { label: "Resume", href: profile.resumeUrl },
+  themeLabel: "Switch between dark and light theme",
+  themeNames: { light: "light", dark: "dark" }, // the button names the theme you'll switch to
 };
 
 export const labels = {
-  featured: "Featured case study",
-  liveCount: "live demos",
-  projectCount: "projects",
   problem: "Problem",
   approach: "Approach",
   results: "Results",
@@ -127,36 +113,86 @@ export const labels = {
   role: "Role",
   repo: "GitHub",
   live: "Live demo",
-  view: "View", // cursor label over project exhibits
   caseStudy: "Read case study",
 };
 
-// ─────────────────────────────────────────────────────────────── CH.00 hero  [DRAFT]
+// ─────────────────────────────────────────────────────────────── #home  [DRAFT]
 export const hero = {
-  name: profile.name,
-  role: profile.role,
-  /** Small line above the name: who / where, for a 10-second scan. [CV] [LI] */
+  /** Small line used on the quick view: who / where, for a 10-second scan. [CV] [LI] */
   credential: "B.Tech CS & AI · Newton School of Technology · 3rd year",
-  /** One-sentence pitch under the role. [LI] summary + [CV] summary. */
+  /** One-sentence pitch in the bordered box. [LI] summary + [CV] summary. */
   summary:
     "I build end-to-end AI/ML projects — from data and models to deployed apps — with Python, scikit-learn, PyTorch, LangGraph and React.",
   badge: "Open to remote AI/ML internships",
-  /** Big statement under the name; `strong` parts are set in bold. [LI] headline + [CV] summary. [DRAFT] */
-  statement: [
-    { text: "AI/ML engineer and full-stack developer building " },
-    { text: "ML models, LLM agents", strong: true },
-    { text: " and the web apps around them." },
-  ],
-  /** Short place label above the name. [SPEC] */
-  place: "Sonipat, Haryana · India",
-  projectsCta: "See my projects",
-  quickTag: "60-second view",
+  /** Handwritten note above the name. [DRAFT] */
+  note: "hey, this is ↓",
+  /** The first name as ransom-note tiles; the letters are mixed-case on purpose. */
+  tiles: ["A", "t", "A", "N", "u"],
+  surname: profile.name.split(" ").slice(1).join(" "),
+  roleLead: "and I am",
+  /** Rotating roles. [SPEC] profile.role, [LI] headline, [CV] year. [DRAFT] */
+  roles: ["an AI/ML Engineer.", "a Full-Stack Developer.", "an LLM Agent Builder.", "a 3rd-year CS & AI student."],
+  workCta: "see the work ↓",
+  resumeCta: "my resume",
+  quickCta: "60-second view",
+  photoCaption: "that's me!", // [DRAFT]
   primaryCta: "Email me",
-  scrollCue: "Scroll down",
   portraitAlt: "Portrait of Atanu Adhikari",
 };
 
-// ─────────────────────────────────────────────────────────────── CH.01 origin  [DRAFT]
+// ─────────────────────────────────────────────────────────────── marquee tapes  [DRAFT]
+export const tapes = {
+  hero: ["machine learning", "LLM agents", "RAG", "full-stack", "honest metrics only"],
+  about: ["train", "test", "check for leakage", "ship"],
+  contact: ["say hello", "open to internships", "remote works great"],
+};
+
+// ─────────────────────────────────────────────────────────────── #about  [DRAFT]
+export type Mark = "a1" | "a2" | "a4";
+
+/** The home page's short version of `origin` below: same facts, fewer words. `mark` = highlighter. [DRAFT] */
+export const about = {
+  title: "About",
+  aside: "(the short version)",
+  text: [
+    [
+      { text: "I'm a third-year" },
+      { text: "Computer Science & AI", mark: "a1" },
+      { text: "student at Newton School of Technology, Rishihood University." },
+    ],
+    [
+      { text: "I build" },
+      { text: "end-to-end AI/ML projects:", mark: "a4" },
+      { text: "classical models, deep learning," },
+      { text: "LLM agents and RAG,", mark: "a2" },
+      { text: "and the web apps around them." },
+    ],
+    [{ text: "I report" }, { text: "the realistic number,", mark: "a1" }, { text: "not the flattering one." }],
+    [{ text: "Outside coursework, I'm Acting Executive of DevClub." }],
+  ] as { text: string; mark?: Mark }[][],
+  skillsTitle: "stuff I work with:",
+  /** Stickers. Every name must also be in `skills` below. */
+  skills: [
+    "Python",
+    "PyTorch",
+    "scikit-learn",
+    "LangGraph",
+    "RAG",
+    "React",
+    "ChromaDB",
+    "FastAPI",
+    "Node.js",
+    "XGBoost",
+    "TypeScript",
+    "Pandas",
+    "AI Agents",
+    "MongoDB",
+    "Streamlit",
+    "SQL (MySQL)",
+  ],
+};
+
+// ─────────────────────────────────────────────────────────────── origin: long-form about (source for `about`)
 export const origin = {
   paragraphs: [
     // [CV] [LI] education, year, summary.
@@ -177,15 +213,8 @@ export const origin = {
   ],
 };
 
-// ─────────────────────────────────────────────────────────────── CH.02 skills
+// ─────────────────────────────────────────────────────────────── skills
 // Sources: [CV] skills table; [LI] skills; [GH] profile README badges + repo READMEs.
-/** UI copy for the interactive skills grid.  [DRAFT] */
-export const skillsUi = {
-  hint: "Hover or tap a skill to see where I've used it. The small number is how many of my projects use it.",
-  usedIn: "Used in",
-  notInProjects: "Part of my toolkit — not in one of the featured projects yet.",
-};
-
 export const skills: { group: SkillGroup; accent: Accent; items: string[] }[] = [
   {
     group: "Machine Learning & AI",
@@ -246,7 +275,7 @@ export const skills: { group: SkillGroup; accent: Accent; items: string[] }[] = 
   },
 ];
 
-// ─────────────────────────────────────────────────────────────── CH.03 projects
+// ─────────────────────────────────────────────────────────────── projects
 // Every project written up so far. Only the ones pinned on GitHub are shown — see `projects` below.
 const allProjects: Project[] = [
   {
@@ -558,6 +587,51 @@ export const projects: Project[] = pinnedRepos.flatMap(
   (name) => allProjects.find((p) => p.repo.endsWith(`/${name}`)) ?? [],
 );
 
+// ─────────────────────────────────────────────────────────────── #work  [DRAFT]
+export const work = {
+  title: "Work",
+  aside: "(awkward numbers included)",
+  featureBadge: { big: "71%", small: "macro acc." }, // exam-question-analyser results
+  live: "live demo ↗",
+  code: "code ↗",
+  caseStudy: "case study →",
+  /** Paper receipt beside the featured project; only shown while that project is the featured one. */
+  receipt: {
+    slug: "exam-question-analyser",
+    title: "Exam Analyser",
+    sub: "itemised, nothing hidden",
+    // Every line repeats a fact from that project's `approach` / `results` above.
+    lines: [
+      { label: "6,200 rows", value: "1,996 unique" },
+      { label: "SMOTE", value: "after the split" },
+      { label: "LangGraph agent", value: "3 nodes" },
+      { label: "Retrieval", value: "ChromaDB" },
+      { label: "Logistic Regression", value: "71%" },
+      { label: "XGBoost", value: "54.5%" },
+      { label: "Random Forest", value: "51.8%" },
+    ],
+    total: { label: "MACRO ACCURACY", value: "71%" },
+    thanks: "thanks for reading the small print",
+  },
+  /** {n} becomes the number of cards, written as a word. */
+  moreHeading: "{n} more, keep scrolling →",
+  ghost: "train ✶ test ✶ ship ✶ repeat ✶",
+};
+
+/** Words inside the little card illustrations.  [DRAFT] */
+export const cardArt = {
+  cryLabels: ["hungry", "tired", "burping"], // three of the 8 states in that project's `problem`
+  windowTitle: "MediTrack.exe",
+  board: { heading: "departures", states: ["ON TIME", "DELAYED"], ece: "ECE 0.102 → 0.047" }, // flight results
+  sentinel: {
+    plan: "plan: move old downloads to Trash",
+    waiting: "waiting for approval",
+    approved: "approved. moving to Trash",
+    toggle: "Approve the clean-up plan",
+    tag: "contributor",
+  },
+};
+
 /** Case-study pages at /projects/<slug>/.  [DRAFT] UI copy */
 export const caseStudy = {
   back: "All projects",
@@ -580,14 +654,13 @@ export const caseStudy = {
 // ─────────────────────────────────────────────────────────────── /quick/ — 60-second recruiter view  [DRAFT]
 export const quickView = {
   href: "/quick/",
-  navLabel: "Quick view",
-  heroLink: "60-second view",
   title: "60-second view",
   intro: "Everything you need to evaluate me, on one page.",
   sections: {
     projects: "Key projects",
     skills: "Core skills",
     experience: "Experience & milestones",
+    lookingFor: "What I'm looking for",
     contact: "Contact",
   },
   /** Which projects lead the quick view (editorial choice — Atanu can reorder). */
@@ -595,7 +668,7 @@ export const quickView = {
   /** Skill groups shown on the quick view (compact). */
   skillGroups: ["Machine Learning & AI", "Data & Analytics", "Languages", "Full-Stack & APIs"] satisfies SkillGroup[],
   print: "Print / save as PDF",
-  fullSite: "See the full experience",
+  fullSite: "See the loud version",
   allProjects: "All projects", // count is added by the component
 };
 
@@ -610,7 +683,7 @@ export const seo = {
   affiliation: "Newton School of Technology, Rishihood University",
 };
 
-// ─────────────────────────────────────────────────────────────── CH.04 timeline
+// ─────────────────────────────────────────────────────────────── timeline (shown on /quick/)
 export const timeline: TimelineItem[] = [
   {
     date: "Aug 2024",
@@ -656,7 +729,7 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
-// ─────────────────────────────────────────────────────────────── CH.05 what I'm looking for  [DRAFT — Atanu approves]
+// ─────────────────────────────────────────────────────────────── what I'm looking for (shown on /quick/)  [DRAFT — Atanu approves]
 export const manifesto: { label: string; text: string }[] = [
   {
     label: "Looking for",
@@ -680,10 +753,9 @@ export const manifesto: { label: string; text: string }[] = [
   },
 ];
 
-// ─────────────────────────────────────────────────────────────── CH.06 contact  [DRAFT]
-// Layout: Figma "Transmission (Minimal Centred)" — chosen at checkpoint 1.
+// ─────────────────────────────────────────────────────────────── #contact  [DRAFT]
 export const contact = {
-  heading: "Let's work together.",
+  heading: "Say hello",
   body: "Hiring for an AI/ML or full-stack internship? I'd love to hear from you.",
   emailLabel: "Email",
   copyLabel: "Copy email",
@@ -693,17 +765,7 @@ export const contact = {
     { label: "LinkedIn", href: profile.linkedin },
     { label: "Résumé (PDF)", href: profile.resumeUrl },
   ],
-  // The Figma cards had invented stats (availability dates, response times); these are sourced facts.
-  signals: [
-    { label: "Availability", value: "Remote AI/ML internships", detail: "Also open to full-stack roles." }, // [SPEC] [LI] [CV]
-    {
-      label: "Focus",
-      value: "ML models · LLM agents · Full-stack",
-      detail: "Python, scikit-learn, PyTorch, LangGraph, React.", // [LI] [CV]
-    },
-    { label: "Based in", value: "Sonipat, Haryana", detail: "Rishihood University · IST (UTC+5:30)" }, // [SPEC] [CV]
-  ],
-  footerLabel: "Based at",
+  footer: { top: "back to top ↑", credit: "style inspired by debz.in", creditHref: "https://www.debz.in/" },
 };
 
 // ─────────────────────────────────────────────────────────────── boot loader

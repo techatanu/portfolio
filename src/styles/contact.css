@@ -1,0 +1,129 @@
+/* Contact panel and footer. */
+.contact {
+  position: relative;
+  margin-top: -20px;
+  padding-top: 110px;
+  border-top: 4px solid var(--a2);
+  background: var(--panel);
+  overflow-x: clip;
+}
+.hello {
+  color: var(--a2);
+  font-size: clamp(4.4rem, 19vw, 15rem);
+  text-shadow: 0.045em 0.045em 0 var(--a3);
+}
+.contact-line {
+  max-width: 34em;
+  margin: 20px 0 24px;
+  font: 400 clamp(1.3rem, 2.4vw, 1.75rem) / 1.35 var(--serif);
+}
+.rows {
+  margin-top: 48px;
+  border-top: 4px solid var(--fg);
+}
+.rows a {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px 8px;
+  border-bottom: 4px solid var(--fg);
+  transition: color 0.2s;
+}
+.rows a::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--row);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.rows a[data-tone="a1"] {
+  --row: var(--a1);
+}
+.rows a[data-tone="a4"] {
+  --row: var(--a4);
+}
+.rows a[data-tone="a2"] {
+  --row: var(--a2);
+}
+.row-name {
+  font: 400 clamp(3rem, 9vw, 6.6rem) / 1.1 var(--huge);
+  text-transform: uppercase;
+  transition: translate 0.4s var(--spring);
+}
+.row-detail {
+  overflow-wrap: anywhere;
+  text-align: right;
+  transition: translate 0.4s var(--spring);
+}
+.rows a:focus-visible {
+  color: var(--black);
+}
+.rows a:focus-visible::before {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  .rows a:hover {
+    color: var(--black);
+  }
+  .rows a:hover::before {
+    transform: scaleX(1);
+  }
+  .rows a:hover .row-name {
+    translate: 26px 0;
+  }
+  .rows a:hover .row-detail {
+    translate: -14px 0;
+  }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 28px;
+  margin-top: 90px;
+  padding: 18px var(--gut);
+  background: var(--black);
+  color: #efe6ff;
+  font-size: 0.875rem;
+}
+.foot a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--a1);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.foot .credit {
+  color: inherit;
+  font-size: 0.75rem;
+}
+.foot :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 760px) {
+  .contact {
+    padding-top: 80px;
+  }
+  .rows a {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 4px 16px;
+  }
+  .row-detail {
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .foot {
+    margin-top: 56px;
+  }
+}

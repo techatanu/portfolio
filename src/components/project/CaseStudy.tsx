@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { caseStudy, labels, type Project } from "@content/data";
-import { copy, copyList, todoAttr } from "@/lib/content";
+import { copy, copyList } from "@/lib/content";
 import { ProjectCover } from "./ProjectCover";
 import { Bullets, ProjectLinks, Stack } from "./parts";
 
@@ -15,11 +15,8 @@ function Section({
   highlight?: boolean;
 }) {
   return (
-    <section
-      aria-label={title}
-      className={highlight ? "rounded-arch border border-accent-teal/40 bg-accent-teal/5 p-6 md:p-8" : ""}
-    >
-      <h2 className="eyebrow">{title}</h2>
+    <section aria-label={title} className={highlight ? "border-[3px] border-dashed border-accent-teal p-6 md:p-8" : ""}>
+      <h2 className="page-h3">{title}</h2>
       <div className="mt-4 text-lg">{children}</div>
     </section>
   );
@@ -29,14 +26,14 @@ function Neighbour({ project, label, dir }: { project: Project; label: string; d
   return (
     <Link
       href={`/projects/${project.slug}/`}
-      className={`exhibit group block p-6 transition-colors hover:border-accent-teal ${dir === "next" ? "md:text-right" : ""}`}
+      className={`exhibit group block p-6 ${dir === "next" ? "md:text-right" : ""}`}
     >
       <span className={`eyebrow flex items-center gap-2 ${dir === "next" ? "md:justify-end" : ""}`}>
         {dir === "prev" && <ArrowLeft aria-hidden="true" className="size-3.5" strokeWidth={1.5} />}
         {label}
         {dir === "next" && <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={1.5} />}
       </span>
-      <span className="mt-3 block font-display text-2xl font-semibold tracking-[-0.02em]">{project.title}</span>
+      <span className="mt-3 block font-display text-2xl">{project.title}</span>
     </Link>
   );
 }
@@ -52,14 +49,14 @@ export function CaseStudy({ project, prev, next }: { project: Project; prev: Pro
 
   return (
     <article className="shell">
-      <Link href="/#artifacts" className="link-underline inline-flex items-center gap-2 text-sm text-fg-body">
+      <Link href="/#work" className="link-underline inline-flex items-center gap-2 text-sm text-fg-body">
         <ArrowLeft aria-hidden="true" className="size-3.5" strokeWidth={1.5} />
         {caseStudy.back}
       </Link>
 
       <header className="mt-8 max-w-4xl">
-        <p className="font-mono text-xs tracking-[0.08em] text-accent-teal uppercase">{project.tags}</p>
-        <h1 className="mt-3 font-display text-4xl font-semibold tracking-[-0.03em] md:text-6xl">{project.title}</h1>
+        <p className="badge">{project.tags}</p>
+        <h1 className="mt-3 font-display text-4xl  md:text-6xl">{project.title}</h1>
         <p className="mt-4 text-lg text-fg md:text-xl">{project.oneLiner}</p>
         <div className="mt-6">
           <ProjectLinks project={project} />
@@ -74,16 +71,12 @@ export function CaseStudy({ project, prev, next }: { project: Project; prev: Pro
         <div className="space-y-10 lg:col-span-8">
           {problem && (
             <Section title={labels.problem}>
-              <p className="text-fg-body" {...todoAttr(problem)}>
-                {problem}
-              </p>
+              <p className="text-fg-body">{problem}</p>
             </Section>
           )}
           {role && (
             <Section title={labels.role}>
-              <p className="text-fg-body" {...todoAttr(role)}>
-                {role}
-              </p>
+              <p className="text-fg-body">{role}</p>
             </Section>
           )}
           {hasApproach && (
@@ -107,12 +100,8 @@ export function CaseStudy({ project, prev, next }: { project: Project; prev: Pro
 
         <aside aria-label={caseStudy.glance} className="lg:col-span-4">
           <div className="exhibit space-y-6 p-6 lg:sticky lg:top-28">
-            <h2 className="eyebrow">{caseStudy.glance}</h2>
-            {headline && (
-              <p className="border-l-2 border-accent-teal pl-3 font-display text-xl text-fg" {...todoAttr(headline)}>
-                {headline}
-              </p>
-            )}
+            <h2 className="page-h3">{caseStudy.glance}</h2>
+            {headline && <p className="border-l-2 border-accent-teal pl-3 font-display text-xl text-fg">{headline}</p>}
             <dl className="space-y-5">
               <div>
                 <dt className="eyebrow">{caseStudy.category}</dt>
@@ -121,9 +110,7 @@ export function CaseStudy({ project, prev, next }: { project: Project; prev: Pro
               {role && (
                 <div>
                   <dt className="eyebrow">{labels.role}</dt>
-                  <dd className="mt-2 text-fg-body" {...todoAttr(role)}>
-                    {role}
-                  </dd>
+                  <dd className="mt-2 text-fg-body">{role}</dd>
                 </div>
               )}
               <div>

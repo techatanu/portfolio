@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { labels, type Project } from "@content/data";
-import { copy, copyList, todoAttr } from "@/lib/content";
+import { copy, copyList } from "@/lib/content";
 
 /** Dash-marked list. Shared by the home-page exhibits and the case-study pages. */
 export function Bullets({
@@ -18,7 +18,7 @@ export function Bullets({
   return (
     <ul className={`space-y-2 ${className}`}>
       {shown.map((item) => (
-        <li key={item} className={`flex gap-3 ${highlight ? "text-fg" : "text-fg-body"}`} {...todoAttr(item)}>
+        <li key={item} className={`flex gap-3 ${highlight ? "text-fg" : "text-fg-body"}`}>
           <span
             aria-hidden="true"
             className={`mt-[0.7em] h-px w-3 shrink-0 ${highlight ? "bg-accent-teal" : "bg-fg-muted"}`}
@@ -30,7 +30,7 @@ export function Bullets({
   );
 }
 
-/** Repo button plus live-demo button (or the "no demo yet" note). */
+/** Repo button plus live-demo button (or the"no demo yet" note). */
 export function ProjectLinks({ project }: { project: Project }) {
   const note = copy(project.demoNote);
   return (
@@ -47,9 +47,7 @@ export function ProjectLinks({ project }: { project: Project }) {
           <span className="sr-only">— {project.title}</span>
         </a>
       ) : note ? (
-        <span className="font-mono text-[0.6875rem] tracking-[0.06em] text-fg-muted" {...todoAttr(note)}>
-          {note}
-        </span>
+        <span className="font-mono text-[0.6875rem] tracking-[0.06em] text-fg-muted">{note}</span>
       ) : null}
     </div>
   );

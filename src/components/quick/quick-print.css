@@ -8,6 +8,7 @@
   html,
   body {
     background: #fff !important;
+    padding: 0 !important;
     color: #000 !important;
   }
   main {
@@ -23,9 +24,6 @@
     text-shadow: none !important;
     backdrop-filter: none !important;
   }
-  .backdrop,
-  .cursor-ring,
-  .cursor-label,
   .quick-no-print {
     display: none !important;
   }
@@ -35,6 +33,9 @@
   .quick-card,
   .quick-entry {
     break-inside: avoid;
+  }
+  .exhibit {
+    rotate: none !important;
   }
   h2,
   h3 {
